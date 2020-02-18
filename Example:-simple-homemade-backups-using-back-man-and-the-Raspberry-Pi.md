@@ -60,5 +60,40 @@ On the Laptop:
 1. Install [`back-man`](https://github.com/EsGeh/back-man)
 1. Add Config for your home dir
 
-    $ back-man.fish ls # prints nothing - no backup tasks yet
-    $
+    Remark: We are doing this as root in order to be able to backup files not owned by a normal user. In case of the home dir this might not be necessary, actually.
+
+        $ su - # login as root
+        $ back-man.fish ls # prints nothing - no backup tasks yet
+        $ back-man.fish add-cfg home ~ root@piserver:/mnt/hd_1/arch_backup/home
+        > create '/root/.config/back-man/home.conf'
+        $ vim '/root/.config/back-man/home.conf'
+    
+    make the config file look like this:
+
+    ```
+    # config file:
+    
+    src: "/home/samuel"
+    dst: "root@piserver:/mnt/hd_1/arch_backup/home"
+    
+    exclude:
+      - '/.stack/*'
+      - '/.cache/*'
+      - ...
+    
+    config_dir: '/root/.config/back-man/home/sockets'
+    log_dir: '/root/.config/back-man/home/log'
+    
+    flags: []
+    ```
+
+    Add additional config files, e.g. for the root dir `/`. Make make sure to add the necessary excludes for stuff that doesn't need to be copied or is already copied by a separate backup task.
+
+    Don't forget to logout as root:
+
+        $ exit
+
+1. Run initial backup
+
+        $ sudo back-man.fish run home --simulate # test first
+        $ sudo back-man.fish run home # actually run the backup
