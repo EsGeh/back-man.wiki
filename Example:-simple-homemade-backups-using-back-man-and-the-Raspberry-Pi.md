@@ -4,6 +4,16 @@
 
 We want to backup the Laptop using the Raspberry Pi over Wifi.
 
+Schematic
+
+    Laptop  <--WLan-->  Router  <--Lan-->  Rasperry Pi
+                                           |
+                                           |(USB-Hub)
+                                           |
+                                           HD1, HD2
+
+Explanation:
+
 1. Laptop with Arch Linux
 
     This is the system we want to backup.
